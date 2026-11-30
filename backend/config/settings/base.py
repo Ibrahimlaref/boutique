@@ -114,6 +114,15 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 # --- File storage ---
+# django-storages adds the URL scheme itself; normalize a pasted public URL so
+# R2 image links do not become https://https://... when the env var includes it.
+R2_PUBLIC_DOMAIN = os.getenv("R2_PUBLIC_DOMAIN", "").strip()
+for scheme in ("https://", "http://"):
+    if R2_PUBLIC_DOMAIN.startswith(scheme):
+        R2_PUBLIC_DOMAIN = R2_PUBLIC_DOMAIN[len(scheme):]
+        break
+R2_PUBLIC_DOMAIN = R2_PUBLIC_DOMAIN.strip("/")
+
 # Uploaded media goes to the local disk by default. When R2 (or any S3-compatible) credentials are
 # set, media goes to the bucket instead — required on hosts with an ephemeral disk such as Render.
 STORAGES = {
@@ -128,7 +137,7 @@ if os.getenv("R2_BUCKET"):
             "endpoint_url": os.environ["R2_ENDPOINT_URL"],  # https://<account_id>.r2.cloudflarestorage.com
             "access_key": os.environ["R2_ACCESS_KEY_ID"],
             "secret_key": os.environ["R2_SECRET_ACCESS_KEY"],
-            "custom_domain": os.getenv("R2_PUBLIC_DOMAIN"),  # e.g. pub-xxxx.r2.dev or media.example.com
+            "custom_domain": R2_PUBLIC_DOMAIN or None,  # e.g. pub-xxxx.r2.dev or media.example.com
             "region_name": "auto",
             "signature_version": "s3v4",
             "default_acl": None,  # R2 has no ACLs; make the bucket public instead
