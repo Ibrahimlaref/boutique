@@ -1,0 +1,6957 @@
+openapi: 3.0.3
+info:
+  title: Boutique API
+  version: 1.0.0
+  description: Shoes & bags store API (catalog, cash-on-delivery orders, dashboard).
+paths:
+  /api/account/addresses/:
+    get:
+      operationId: account_addresses_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - account
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Address'
+          description: ''
+    post:
+      operationId: account_addresses_create
+      tags:
+      - account
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+  /api/account/addresses/{id}/:
+    get:
+      operationId: account_addresses_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) address.
+        required: true
+      tags:
+      - account
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    put:
+      operationId: account_addresses_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) address.
+        required: true
+      tags:
+      - account
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    patch:
+      operationId: account_addresses_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) address.
+        required: true
+      tags:
+      - account
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    delete:
+      operationId: account_addresses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) address.
+        required: true
+      tags:
+      - account
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/account/orders/:
+    get:
+      operationId: account_orders_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - account
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderList'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: auth_me_update
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: auth_me_partial_update
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/auth/password/:
+    post:
+      operationId: auth_password_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+  /api/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+  /api/categories/:
+    get:
+      operationId: categories_list
+      tags:
+      - categories
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /api/categories/{slug}/:
+    get:
+      operationId: categories_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - categories
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/claims/:
+    post:
+      operationId: claims_create
+      tags:
+      - claims
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClaimCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClaimCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimCreate'
+          description: ''
+  /api/colors/:
+    get:
+      operationId: colors_list
+      tags:
+      - colors
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Color'
+          description: ''
+  /api/colors/{id}/:
+    get:
+      operationId: colors_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) color.
+        required: true
+      tags:
+      - colors
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Color'
+          description: ''
+  /api/content/contact/:
+    post:
+      operationId: content_contact_create
+      tags:
+      - content
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactMessageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ContactMessageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContactMessageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactMessage'
+          description: ''
+  /api/content/site/:
+    get:
+      operationId: content_site_retrieve
+      description: Everything the layout and home page need in one request.
+      tags:
+      - content
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteContent'
+          description: ''
+  /api/dashboard/categories/:
+    get:
+      operationId: dashboard_categories_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminCategory'
+          description: ''
+    post:
+      operationId: dashboard_categories_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategory'
+          description: ''
+  /api/dashboard/categories/{id}/:
+    get:
+      operationId: dashboard_categories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) category.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategory'
+          description: ''
+    put:
+      operationId: dashboard_categories_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) category.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategory'
+          description: ''
+    patch:
+      operationId: dashboard_categories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) category.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategory'
+          description: ''
+    delete:
+      operationId: dashboard_categories_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) category.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/claims/:
+    get:
+      operationId: dashboard_claims_list
+      parameters:
+      - in: query
+        name: claim_type
+        schema:
+          type: string
+          enum:
+          - complaint
+          - exchange
+          - other
+          - return
+        description: |-
+          * `exchange` - Échange
+          * `return` - Retour
+          * `complaint` - Réclamation
+          * `other` - Autre
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - in_progress
+          - open
+          - resolved
+        description: |-
+          * `open` - Ouverte
+          * `in_progress` - En cours
+          * `resolved` - Résolue
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminClaimList'
+          description: ''
+  /api/dashboard/claims/{id}/:
+    put:
+      operationId: dashboard_claims_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) claim.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminClaimRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminClaimRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminClaimRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminClaim'
+          description: ''
+    patch:
+      operationId: dashboard_claims_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) claim.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminClaimRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminClaimRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminClaimRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminClaim'
+          description: ''
+  /api/dashboard/colors/:
+    get:
+      operationId: dashboard_colors_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminColor'
+          description: ''
+    post:
+      operationId: dashboard_colors_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminColor'
+          description: ''
+  /api/dashboard/colors/{id}/:
+    get:
+      operationId: dashboard_colors_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) color.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminColor'
+          description: ''
+    put:
+      operationId: dashboard_colors_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) color.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminColorRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminColor'
+          description: ''
+    patch:
+      operationId: dashboard_colors_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) color.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminColorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminColorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminColorRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminColor'
+          description: ''
+    delete:
+      operationId: dashboard_colors_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) color.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/coupons/:
+    get:
+      operationId: dashboard_coupons_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminCouponList'
+          description: ''
+    post:
+      operationId: dashboard_coupons_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCoupon'
+          description: ''
+  /api/dashboard/coupons/{id}/:
+    get:
+      operationId: dashboard_coupons_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) coupon.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCoupon'
+          description: ''
+    put:
+      operationId: dashboard_coupons_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) coupon.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminCouponRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCoupon'
+          description: ''
+    patch:
+      operationId: dashboard_coupons_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) coupon.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCouponRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCouponRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminCouponRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCoupon'
+          description: ''
+    delete:
+      operationId: dashboard_coupons_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) coupon.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/customers/:
+    get:
+      operationId: dashboard_customers_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminCustomerList'
+          description: ''
+  /api/dashboard/faqs/:
+    get:
+      operationId: dashboard_faqs_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminFAQ'
+          description: ''
+    post:
+      operationId: dashboard_faqs_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFAQ'
+          description: ''
+  /api/dashboard/faqs/{id}/:
+    get:
+      operationId: dashboard_faqs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) FAQ.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFAQ'
+          description: ''
+    put:
+      operationId: dashboard_faqs_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) FAQ.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminFAQRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFAQ'
+          description: ''
+    patch:
+      operationId: dashboard_faqs_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) FAQ.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminFAQRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminFAQRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminFAQRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFAQ'
+          description: ''
+    delete:
+      operationId: dashboard_faqs_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) FAQ.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/messages/:
+    get:
+      operationId: dashboard_messages_list
+      parameters:
+      - in: query
+        name: is_read
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminMessageList'
+          description: ''
+  /api/dashboard/messages/{id}/:
+    put:
+      operationId: dashboard_messages_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) contact message.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminMessageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminMessageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminMessageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMessage'
+          description: ''
+    patch:
+      operationId: dashboard_messages_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) contact message.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminMessageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminMessageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminMessageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminMessage'
+          description: ''
+    delete:
+      operationId: dashboard_messages_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) contact message.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/orders/:
+    get:
+      operationId: dashboard_orders_list
+      parameters:
+      - in: query
+        name: delivery_type
+        schema:
+          type: string
+          enum:
+          - desk
+          - home
+        description: |-
+          * `home` - À domicile
+          * `desk` - Stop-desk
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - cancelled
+          - confirmed
+          - delivered
+          - new
+          - returned
+          - shipped
+        description: |-
+          * `new` - Nouvelle
+          * `confirmed` - Confirmée
+          * `shipped` - Expédiée
+          * `delivered` - Livrée
+          * `returned` - Retournée
+          * `cancelled` - Annulée
+      - in: query
+        name: wilaya
+        schema:
+          type: integer
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminOrderList'
+          description: ''
+  /api/dashboard/orders/{id}/:
+    get:
+      operationId: dashboard_orders_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) order.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrder'
+          description: ''
+    put:
+      operationId: dashboard_orders_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) order.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminOrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminOrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminOrderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrder'
+          description: ''
+    patch:
+      operationId: dashboard_orders_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) order.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminOrderRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrder'
+          description: ''
+  /api/dashboard/orders/{id}/status/:
+    post:
+      operationId: dashboard_orders_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) order.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrder'
+          description: ''
+  /api/dashboard/product-images/{id}/:
+    put:
+      operationId: dashboard_product_images_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product image.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminImage'
+          description: ''
+    patch:
+      operationId: dashboard_product_images_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product image.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminImage'
+          description: ''
+    delete:
+      operationId: dashboard_product_images_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product image.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/products/:
+    get:
+      operationId: dashboard_products_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: integer
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - in: query
+        name: is_featured
+        schema:
+          type: boolean
+      - in: query
+        name: is_new
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminProductList'
+          description: ''
+    post:
+      operationId: dashboard_products_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProduct'
+          description: ''
+  /api/dashboard/products/{id}/:
+    get:
+      operationId: dashboard_products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProduct'
+          description: ''
+    put:
+      operationId: dashboard_products_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminProductRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProduct'
+          description: ''
+    patch:
+      operationId: dashboard_products_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminProductRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProduct'
+          description: ''
+    delete:
+      operationId: dashboard_products_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/products/{id}/images/:
+    post:
+      operationId: dashboard_products_images_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) product.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminImage'
+          description: ''
+  /api/dashboard/reviews/:
+    get:
+      operationId: dashboard_reviews_list
+      parameters:
+      - in: query
+        name: is_approved
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: rating
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminReviewList'
+          description: ''
+  /api/dashboard/reviews/{id}/:
+    put:
+      operationId: dashboard_reviews_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) review.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminReviewRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminReview'
+          description: ''
+    patch:
+      operationId: dashboard_reviews_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) review.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminReviewRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminReview'
+          description: ''
+    delete:
+      operationId: dashboard_reviews_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) review.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/settings/:
+    get:
+      operationId: dashboard_settings_retrieve
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSettings'
+          description: ''
+    patch:
+      operationId: dashboard_settings_partial_update
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSettings'
+          description: ''
+  /api/dashboard/sizes/:
+    get:
+      operationId: dashboard_sizes_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminSize'
+          description: ''
+    post:
+      operationId: dashboard_sizes_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSize'
+          description: ''
+  /api/dashboard/sizes/{id}/:
+    get:
+      operationId: dashboard_sizes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) size.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSize'
+          description: ''
+    put:
+      operationId: dashboard_sizes_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) size.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminSizeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSize'
+          description: ''
+    patch:
+      operationId: dashboard_sizes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) size.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSizeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSizeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSizeRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSize'
+          description: ''
+    delete:
+      operationId: dashboard_sizes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) size.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/slides/:
+    get:
+      operationId: dashboard_slides_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminSlide'
+          description: ''
+    post:
+      operationId: dashboard_slides_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSlide'
+          description: ''
+  /api/dashboard/slides/{id}/:
+    get:
+      operationId: dashboard_slides_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) hero slide.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSlide'
+          description: ''
+    put:
+      operationId: dashboard_slides_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) hero slide.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminSlideRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSlide'
+          description: ''
+    patch:
+      operationId: dashboard_slides_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) hero slide.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSlideRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSlideRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSlideRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSlide'
+          description: ''
+    delete:
+      operationId: dashboard_slides_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) hero slide.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/stats/:
+    get:
+      operationId: dashboard_stats_retrieve
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/dashboard/stores/:
+    get:
+      operationId: dashboard_stores_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminStore'
+          description: ''
+    post:
+      operationId: dashboard_stores_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStore'
+          description: ''
+  /api/dashboard/stores/{id}/:
+    get:
+      operationId: dashboard_stores_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) store location.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStore'
+          description: ''
+    put:
+      operationId: dashboard_stores_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) store location.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminStoreRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStore'
+          description: ''
+    patch:
+      operationId: dashboard_stores_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) store location.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminStoreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminStoreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminStoreRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStore'
+          description: ''
+    delete:
+      operationId: dashboard_stores_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) store location.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/testimonials/:
+    get:
+      operationId: dashboard_testimonials_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminTestimonial'
+          description: ''
+    post:
+      operationId: dashboard_testimonials_create
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTestimonial'
+          description: ''
+  /api/dashboard/testimonials/{id}/:
+    get:
+      operationId: dashboard_testimonials_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) testimonial.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTestimonial'
+          description: ''
+    put:
+      operationId: dashboard_testimonials_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) testimonial.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminTestimonialRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTestimonial'
+          description: ''
+    patch:
+      operationId: dashboard_testimonials_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) testimonial.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminTestimonialRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminTestimonialRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminTestimonialRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTestimonial'
+          description: ''
+    delete:
+      operationId: dashboard_testimonials_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) testimonial.
+        required: true
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/dashboard/wilayas/:
+    get:
+      operationId: dashboard_wilayas_list
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminWilaya'
+          description: ''
+  /api/dashboard/wilayas/{id}/:
+    put:
+      operationId: dashboard_wilayas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) wilaya.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminWilaya'
+          description: ''
+    patch:
+      operationId: dashboard_wilayas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) wilaya.
+        required: true
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminWilayaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminWilayaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminWilayaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminWilaya'
+          description: ''
+  /api/dashboard/wilayas/bulk/:
+    post:
+      operationId: dashboard_wilayas_bulk_create
+      description: 'Body: [{id, home_price, desk_price, delivery_days, is_active},
+        ...]'
+      tags:
+      - dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminWilayaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminWilaya'
+          description: ''
+  /api/orders/:
+    post:
+      operationId: orders_create
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/orders/{number}/:
+    get:
+      operationId: orders_retrieve
+      description: 'Guest order lookup (success page, tracking): order number + phone
+        must match.'
+      parameters:
+      - in: path
+        name: number
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: phone
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/orders/quote/:
+    post:
+      operationId: orders_quote_create
+      description: Price a cart (subtotal, shipping, coupon) without creating an order.
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+          description: ''
+  /api/products/:
+    get:
+      operationId: products_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: color
+        schema:
+          type: string
+      - in: query
+        name: ids
+        schema:
+          type: string
+      - in: query
+        name: in_stock
+        schema:
+          type: boolean
+      - in: query
+        name: is_featured
+        schema:
+          type: boolean
+      - in: query
+        name: is_new
+        schema:
+          type: boolean
+      - in: query
+        name: max_price
+        schema:
+          type: integer
+      - in: query
+        name: min_price
+        schema:
+          type: integer
+      - in: query
+        name: on_sale
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      - in: query
+        name: size
+        schema:
+          type: string
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductListList'
+          description: ''
+  /api/products/{slug}/:
+    get:
+      operationId: products_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+          description: ''
+  /api/products/{slug}/neighbors/:
+    get:
+      operationId: products_neighbors_list
+      description: Previous / next product in the same category (by creation date).
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: color
+        schema:
+          type: string
+      - in: query
+        name: ids
+        schema:
+          type: string
+      - in: query
+        name: in_stock
+        schema:
+          type: boolean
+      - in: query
+        name: is_featured
+        schema:
+          type: boolean
+      - in: query
+        name: is_new
+        schema:
+          type: boolean
+      - in: query
+        name: max_price
+        schema:
+          type: integer
+      - in: query
+        name: min_price
+        schema:
+          type: integer
+      - in: query
+        name: on_sale
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un terme de recherche.
+        schema:
+          type: string
+      - in: query
+        name: size
+        schema:
+          type: string
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductNeighborList'
+          description: ''
+  /api/products/{slug}/related/:
+    get:
+      operationId: products_related_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/products/{slug}/reviews/:
+    get:
+      operationId: products_reviews_list
+      description: GET approved reviews of a product; POST a review (logged-in customers,
+        moderated).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReviewList'
+          description: ''
+    post:
+      operationId: products_reviews_create
+      description: GET approved reviews of a product; POST a review (logged-in customers,
+        moderated).
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+          description: ''
+  /api/products/{slug}/reviews/summary/:
+    get:
+      operationId: products_reviews_summary_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewSummary'
+          description: ''
+  /api/search/suggest/:
+    get:
+      operationId: search_suggest_retrieve
+      description: Live search used by the header overlay.
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - search
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchSuggestion'
+          description: ''
+  /api/sizes/:
+    get:
+      operationId: sizes_list
+      tags:
+      - sizes
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Size'
+          description: ''
+  /api/sizes/{id}/:
+    get:
+      operationId: sizes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) size.
+        required: true
+      tags:
+      - sizes
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Size'
+          description: ''
+  /api/wilayas/:
+    get:
+      operationId: wilayas_list
+      tags:
+      - wilayas
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Wilaya'
+          description: ''
+  /api/wilayas/{id}/:
+    get:
+      operationId: wilayas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) wilaya.
+        required: true
+      tags:
+      - wilayas
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wilaya'
+          description: ''
+  /api/wilayas/{id}/communes/:
+    get:
+      operationId: wilayas_communes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un(une) valeur entière unique identifiant ce(cette) wilaya.
+        required: true
+      tags:
+      - wilayas
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Commune'
+          description: ''
+  /api/wishlist/:
+    get:
+      operationId: wishlist_list
+      tags:
+      - wishlist
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductList'
+          description: ''
+    post:
+      operationId: wishlist_create
+      description: 'Add one product, or merge a guest wishlist with {"products": [ids]}.'
+      tags:
+      - wishlist
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WishlistAddRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WishlistAddRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WishlistAddRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          description: No response body
+  /api/wishlist/{product_id}/:
+    delete:
+      operationId: wishlist_destroy
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - wishlist
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Address:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          maxLength: 40
+        full_name:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 20
+        wilaya:
+          type: integer
+        wilaya_name:
+          type: string
+          readOnly: true
+        commune:
+          type: string
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        is_default:
+          type: boolean
+      required:
+      - commune
+      - full_name
+      - id
+      - phone
+      - wilaya
+      - wilaya_name
+    AddressRequest:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 40
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        wilaya:
+          type: integer
+        commune:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        is_default:
+          type: boolean
+      required:
+      - commune
+      - full_name
+      - phone
+      - wilaya
+    AdminCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 100
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        image:
+          type: string
+          format: uri
+          nullable: true
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+          description: Shown as a large tile on the home page
+        product_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - id
+      - product_count
+    AdminCategoryRequest:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 100
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+          description: Shown as a large tile on the home page
+    AdminClaim:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        claim_type:
+          allOf:
+          - $ref: '#/components/schemas/ClaimTypeEnum'
+          readOnly: true
+        order_number:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ClaimStatusEnum'
+        admin_note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - claim_type
+      - created_at
+      - full_name
+      - id
+      - message
+      - order_number
+      - phone
+    AdminClaimRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ClaimStatusEnum'
+        admin_note:
+          type: string
+    AdminColor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 40
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 40
+        hex:
+          type: string
+          maxLength: 7
+      required:
+      - id
+    AdminColorRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 40
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 40
+        hex:
+          type: string
+          minLength: 1
+          maxLength: 7
+    AdminCoupon:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 30
+        description:
+          type: string
+          maxLength: 160
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        value:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Percent (1-100) or amount in DA
+        free_shipping:
+          type: boolean
+        min_subtotal:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        max_uses:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Empty = unlimited
+        used_count:
+          type: integer
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        ends_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - code
+      - created_at
+      - id
+      - used_count
+      - value
+    AdminCouponRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 30
+        description:
+          type: string
+          maxLength: 160
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        value:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Percent (1-100) or amount in DA
+        free_shipping:
+          type: boolean
+        min_subtotal:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        max_uses:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Empty = unlimited
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        ends_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - code
+      - value
+    AdminCustomer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        date_joined:
+          type: string
+          format: date-time
+          title: Date d’inscription
+        order_count:
+          type: integer
+          readOnly: true
+        total_spent:
+          type: integer
+          readOnly: true
+      required:
+      - email
+      - id
+      - order_count
+      - total_spent
+    AdminFAQ:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        question_fr:
+          type: string
+          nullable: true
+          title: Question [fr]
+          maxLength: 240
+        question_ar:
+          type: string
+          nullable: true
+          title: Question [ar]
+          maxLength: 240
+        answer_fr:
+          type: string
+          nullable: true
+          title: Answer [fr]
+        answer_ar:
+          type: string
+          nullable: true
+          title: Answer [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - id
+    AdminFAQRequest:
+      type: object
+      properties:
+        question_fr:
+          type: string
+          nullable: true
+          title: Question [fr]
+          maxLength: 240
+        question_ar:
+          type: string
+          nullable: true
+          title: Question [ar]
+          maxLength: 240
+        answer_fr:
+          type: string
+          nullable: true
+          title: Answer [fr]
+        answer_ar:
+          type: string
+          nullable: true
+          title: Answer [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+    AdminImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+        image:
+          type: string
+          format: uri
+        alt_fr:
+          type: string
+          nullable: true
+          title: Alt [fr]
+          maxLength: 160
+        alt_ar:
+          type: string
+          nullable: true
+          title: Alt [ar]
+          maxLength: 160
+        color:
+          type: integer
+          nullable: true
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - id
+      - image
+    AdminImageRequest:
+      type: object
+      properties:
+        product:
+          type: integer
+        image:
+          type: string
+          format: binary
+        alt_fr:
+          type: string
+          nullable: true
+          title: Alt [fr]
+          maxLength: 160
+        alt_ar:
+          type: string
+          nullable: true
+          title: Alt [ar]
+          maxLength: 160
+        color:
+          type: integer
+          nullable: true
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - image
+    AdminMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - message
+      - name
+      - phone
+      - subject
+    AdminMessageRequest:
+      type: object
+      properties:
+        is_read:
+          type: boolean
+    AdminOrder:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/OrderStatusEnum'
+          readOnly: true
+        status_label:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        wilaya:
+          type: integer
+        wilaya_name:
+          type: string
+          readOnly: true
+        wilaya_code:
+          type: integer
+          readOnly: true
+        commune:
+          type: string
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        delivery_type:
+          $ref: '#/components/schemas/DeliveryTypeEnum'
+        customer_note:
+          type: string
+        subtotal:
+          type: integer
+          readOnly: true
+        shipping_cost:
+          type: integer
+          readOnly: true
+        discount:
+          type: integer
+          readOnly: true
+        total:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          readOnly: true
+        tracking_number:
+          type: string
+          maxLength: 60
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        admin_note:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusHistory'
+          readOnly: true
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        ip_address:
+          type: string
+          readOnly: true
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - commune
+      - coupon_code
+      - created_at
+      - discount
+      - full_name
+      - history
+      - id
+      - ip_address
+      - items
+      - number
+      - phone
+      - shipping_cost
+      - status
+      - status_label
+      - subtotal
+      - total
+      - updated_at
+      - user_email
+      - wilaya
+      - wilaya_code
+      - wilaya_name
+    AdminOrderRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        wilaya:
+          type: integer
+        commune:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        delivery_type:
+          $ref: '#/components/schemas/DeliveryTypeEnum'
+        customer_note:
+          type: string
+        tracking_number:
+          type: string
+          maxLength: 60
+        admin_note:
+          type: string
+      required:
+      - commune
+      - full_name
+      - phone
+      - wilaya
+    AdminProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 160
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 160
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        material_fr:
+          type: string
+          nullable: true
+          title: Material [fr]
+          maxLength: 120
+        material_ar:
+          type: string
+          nullable: true
+          title: Material [ar]
+          maxLength: 120
+        reference:
+          type: string
+          description: Model code, e.g. BT-149
+          maxLength: 40
+        category:
+          type: integer
+        category_name:
+          type: string
+          readOnly: true
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        compare_at_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Old price (DA) for sales
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+        is_new:
+          type: boolean
+        sales_count:
+          type: integer
+          readOnly: true
+        total_stock:
+          type: integer
+          readOnly: true
+          default: 0
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminImage'
+          readOnly: true
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminVariant'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - category_name
+      - created_at
+      - id
+      - images
+      - price
+      - sales_count
+      - total_stock
+    AdminProductRequest:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 160
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 160
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        material_fr:
+          type: string
+          nullable: true
+          title: Material [fr]
+          maxLength: 120
+        material_ar:
+          type: string
+          nullable: true
+          title: Material [ar]
+          maxLength: 120
+        reference:
+          type: string
+          description: Model code, e.g. BT-149
+          maxLength: 40
+        category:
+          type: integer
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        compare_at_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Old price (DA) for sales
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+        is_new:
+          type: boolean
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminVariantRequest'
+      required:
+      - category
+      - price
+    AdminReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        product_slug:
+          type: string
+          readOnly: true
+        author_name:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        comment:
+          type: string
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+          description: Author bought this product
+        is_approved:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - comment
+      - created_at
+      - id
+      - is_verified
+      - product
+      - product_name
+      - product_slug
+      - rating
+      - title
+    AdminReviewRequest:
+      type: object
+      properties:
+        city:
+          type: string
+          maxLength: 80
+        is_approved:
+          type: boolean
+    AdminSettings:
+      type: object
+      properties:
+        brand_name:
+          type: string
+          maxLength: 80
+        tagline_fr:
+          type: string
+          nullable: true
+          title: Tagline [fr]
+          maxLength: 160
+        tagline_ar:
+          type: string
+          nullable: true
+          title: Tagline [ar]
+          maxLength: 160
+        announcement_fr:
+          type: string
+          nullable: true
+          title: Announcement [fr]
+          maxLength: 240
+        announcement_ar:
+          type: string
+          nullable: true
+          title: Announcement [ar]
+          maxLength: 240
+        opening_hours_fr:
+          type: string
+          nullable: true
+          title: Opening hours [fr]
+        opening_hours_ar:
+          type: string
+          nullable: true
+          title: Opening hours [ar]
+        about_text_fr:
+          type: string
+          nullable: true
+          title: About text [fr]
+        about_text_ar:
+          type: string
+          nullable: true
+          title: About text [ar]
+        privacy_text_fr:
+          type: string
+          nullable: true
+          title: Privacy text [fr]
+        privacy_text_ar:
+          type: string
+          nullable: true
+          title: Privacy text [ar]
+        exchange_policy_fr:
+          type: string
+          nullable: true
+          title: Exchange policy [fr]
+        exchange_policy_ar:
+          type: string
+          nullable: true
+          title: Exchange policy [ar]
+        phone_primary:
+          type: string
+          maxLength: 20
+        phone_secondary:
+          type: string
+          maxLength: 20
+        whatsapp_number:
+          type: string
+          description: International format, digits only, e.g. 213550000000
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        instagram_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        tiktok_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        facebook_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        free_shipping_threshold:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Subtotal (DA) above which home delivery is free. Empty = never.
+    AdminSize:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          maxLength: 10
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - id
+      - label
+    AdminSizeRequest:
+      type: object
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 10
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - label
+    AdminSlide:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title_fr:
+          type: string
+          nullable: true
+          title: Title [fr]
+          maxLength: 120
+        title_ar:
+          type: string
+          nullable: true
+          title: Title [ar]
+          maxLength: 120
+        subtitle_fr:
+          type: string
+          nullable: true
+          title: Subtitle [fr]
+          maxLength: 240
+        subtitle_ar:
+          type: string
+          nullable: true
+          title: Subtitle [ar]
+          maxLength: 240
+        cta_label_fr:
+          type: string
+          nullable: true
+          title: Cta label [fr]
+          maxLength: 40
+        cta_label_ar:
+          type: string
+          nullable: true
+          title: Cta label [ar]
+          maxLength: 40
+        cta_link:
+          type: string
+          maxLength: 200
+        image:
+          type: string
+          format: uri
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - id
+      - image
+    AdminSlideRequest:
+      type: object
+      properties:
+        title_fr:
+          type: string
+          nullable: true
+          title: Title [fr]
+          maxLength: 120
+        title_ar:
+          type: string
+          nullable: true
+          title: Title [ar]
+          maxLength: 120
+        subtitle_fr:
+          type: string
+          nullable: true
+          title: Subtitle [fr]
+          maxLength: 240
+        subtitle_ar:
+          type: string
+          nullable: true
+          title: Subtitle [ar]
+          maxLength: 240
+        cta_label_fr:
+          type: string
+          nullable: true
+          title: Cta label [fr]
+          maxLength: 40
+        cta_label_ar:
+          type: string
+          nullable: true
+          title: Cta label [ar]
+          maxLength: 40
+        cta_link:
+          type: string
+          minLength: 1
+          maxLength: 200
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - image
+    AdminStore:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 120
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 120
+        address_fr:
+          type: string
+          nullable: true
+          title: Address [fr]
+          maxLength: 240
+        address_ar:
+          type: string
+          nullable: true
+          title: Address [ar]
+          maxLength: 240
+        hours_fr:
+          type: string
+          nullable: true
+          title: Hours [fr]
+          maxLength: 160
+        hours_ar:
+          type: string
+          nullable: true
+          title: Hours [ar]
+          maxLength: 160
+        phone:
+          type: string
+          maxLength: 20
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        image:
+          type: string
+          format: uri
+          nullable: true
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - id
+    AdminStoreRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 120
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 120
+        address_fr:
+          type: string
+          nullable: true
+          title: Address [fr]
+          maxLength: 240
+        address_ar:
+          type: string
+          nullable: true
+          title: Address [ar]
+          maxLength: 240
+        hours_fr:
+          type: string
+          nullable: true
+          title: Hours [fr]
+          maxLength: 160
+        hours_ar:
+          type: string
+          nullable: true
+          title: Hours [ar]
+          maxLength: 160
+        phone:
+          type: string
+          maxLength: 20
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+    AdminTestimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        text_fr:
+          type: string
+          nullable: true
+          title: Text [fr]
+        text_ar:
+          type: string
+          nullable: true
+          title: Text [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - id
+      - name
+    AdminTestimonialRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        text_fr:
+          type: string
+          nullable: true
+          title: Text [fr]
+        text_ar:
+          type: string
+          nullable: true
+          title: Text [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - name
+    AdminVariant:
+      type: object
+      properties:
+        id:
+          type: integer
+        color:
+          type: integer
+          nullable: true
+        size:
+          type: integer
+          nullable: true
+        sku:
+          type: string
+          maxLength: 60
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        price_override:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        is_active:
+          type: boolean
+    AdminVariantRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        color:
+          type: integer
+          nullable: true
+        size:
+          type: integer
+          nullable: true
+        sku:
+          type: string
+          maxLength: 60
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        price_override:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        is_active:
+          type: boolean
+    AdminWilaya:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: integer
+          readOnly: true
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        home_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Home delivery price (DA)
+        desk_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Stop-desk price (DA). Empty = stop-desk unavailable.
+        delivery_days:
+          type: string
+          maxLength: 20
+        is_active:
+          type: boolean
+      required:
+      - code
+      - id
+    AdminWilayaRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        home_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Home delivery price (DA)
+        desk_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Stop-desk price (DA). Empty = stop-desk unavailable.
+        delivery_days:
+          type: string
+          minLength: 1
+          maxLength: 20
+        is_active:
+          type: boolean
+    AuthResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access
+      - user
+    CartItemRequest:
+      type: object
+      properties:
+        variant:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          maximum: 10
+          minimum: 1
+      required:
+      - quantity
+      - variant
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 100
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        description:
+          type: string
+        image:
+          type: string
+          format: uri
+          nullable: true
+        is_featured:
+          type: boolean
+          description: Shown as a large tile on the home page
+        product_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - id
+      - name
+      - product_count
+    CategoryMini:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 100
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+      required:
+      - id
+      - name
+    ChangePasswordRequest:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - current_password
+      - new_password
+    ClaimCreate:
+      type: object
+      description: 'Hidden ''website'' field: bots fill it, humans don''t.'
+      properties:
+        claim_type:
+          $ref: '#/components/schemas/ClaimTypeEnum'
+        order_number:
+          type: string
+          maxLength: 30
+        full_name:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 20
+        message:
+          type: string
+      required:
+      - full_name
+      - message
+      - phone
+    ClaimCreateRequest:
+      type: object
+      description: 'Hidden ''website'' field: bots fill it, humans don''t.'
+      properties:
+        claim_type:
+          $ref: '#/components/schemas/ClaimTypeEnum'
+        order_number:
+          type: string
+          maxLength: 30
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        message:
+          type: string
+          minLength: 1
+        website:
+          type: string
+          writeOnly: true
+      required:
+      - full_name
+      - message
+      - phone
+    ClaimStatusEnum:
+      enum:
+      - open
+      - in_progress
+      - resolved
+      type: string
+      description: |-
+        * `open` - Ouverte
+        * `in_progress` - En cours
+        * `resolved` - Résolue
+    ClaimTypeEnum:
+      enum:
+      - exchange
+      - return
+      - complaint
+      - other
+      type: string
+      description: |-
+        * `exchange` - Échange
+        * `return` - Retour
+        * `complaint` - Réclamation
+        * `other` - Autre
+    Color:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 40
+        hex:
+          type: string
+          maxLength: 7
+      required:
+      - id
+      - name
+    Commune:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+      required:
+      - id
+      - name
+    ContactMessage:
+      type: object
+      description: 'Hidden ''website'' field: bots fill it, humans don''t.'
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        subject:
+          type: string
+          maxLength: 160
+        message:
+          type: string
+      required:
+      - message
+      - name
+    ContactMessageRequest:
+      type: object
+      description: 'Hidden ''website'' field: bots fill it, humans don''t.'
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        subject:
+          type: string
+          maxLength: 160
+        message:
+          type: string
+          minLength: 1
+        website:
+          type: string
+          writeOnly: true
+      required:
+      - message
+      - name
+    DeliveryTypeEnum:
+      enum:
+      - home
+      - desk
+      type: string
+      description: |-
+        * `home` - À domicile
+        * `desk` - Stop-desk
+    DiscountTypeEnum:
+      enum:
+      - percent
+      - fixed
+      type: string
+      description: |-
+        * `percent` - Pourcentage
+        * `fixed` - Montant fixe (DA)
+    FAQ:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        question:
+          type: string
+          maxLength: 240
+        answer:
+          type: string
+      required:
+      - answer
+      - id
+      - question
+    HeroSlide:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 120
+        subtitle:
+          type: string
+          maxLength: 240
+        cta_label:
+          type: string
+          maxLength: 40
+        cta_link:
+          type: string
+          maxLength: 200
+        image:
+          type: string
+          format: uri
+      required:
+      - id
+      - image
+      - title
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        wilaya:
+          type: integer
+        wilaya_name:
+          type: string
+          readOnly: true
+        wilaya_code:
+          type: integer
+          readOnly: true
+        commune:
+          type: string
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        delivery_type:
+          $ref: '#/components/schemas/DeliveryTypeEnum'
+        customer_note:
+          type: string
+        subtotal:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        shipping_cost:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        discount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        total:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        coupon_code:
+          type: string
+          maxLength: 30
+        tracking_number:
+          type: string
+          maxLength: 60
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - commune
+      - created_at
+      - full_name
+      - id
+      - items
+      - number
+      - phone
+      - status_label
+      - wilaya
+      - wilaya_code
+      - wilaya_name
+    OrderCreateRequest:
+      type: object
+      description: 'Hidden ''website'' field: bots fill it, humans don''t.'
+      properties:
+        website:
+          type: string
+          writeOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItemRequest'
+        full_name:
+          type: string
+          minLength: 3
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        wilaya:
+          type: integer
+        commune:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        delivery_type:
+          $ref: '#/components/schemas/DeliveryTypeEnum'
+        coupon_code:
+          type: string
+          maxLength: 30
+        customer_note:
+          type: string
+          maxLength: 500
+      required:
+      - commune
+      - delivery_type
+      - full_name
+      - items
+      - phone
+      - wilaya
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+          nullable: true
+        product_slug:
+          type: string
+          readOnly: true
+        variant:
+          type: integer
+          nullable: true
+        product_name:
+          type: string
+          maxLength: 160
+        color_name:
+          type: string
+          maxLength: 40
+        size_label:
+          type: string
+          maxLength: 10
+        sku:
+          type: string
+          maxLength: 60
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        unit_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        line_total:
+          type: integer
+          readOnly: true
+      required:
+      - id
+      - image
+      - line_total
+      - product_name
+      - product_slug
+      - quantity
+      - unit_price
+    OrderItemRequest:
+      type: object
+      properties:
+        product:
+          type: integer
+          nullable: true
+        variant:
+          type: integer
+          nullable: true
+        product_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        color_name:
+          type: string
+          maxLength: 40
+        size_label:
+          type: string
+          maxLength: 10
+        sku:
+          type: string
+          maxLength: 60
+        unit_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - product_name
+      - quantity
+      - unit_price
+    OrderStatusEnum:
+      enum:
+      - new
+      - confirmed
+      - shipped
+      - delivered
+      - returned
+      - cancelled
+      type: string
+      description: |-
+        * `new` - Nouvelle
+        * `confirmed` - Confirmée
+        * `shipped` - Expédiée
+        * `delivered` - Livrée
+        * `returned` - Retournée
+        * `cancelled` - Annulée
+    OrderStatusHistory:
+      type: object
+      properties:
+        from_status:
+          type: string
+          maxLength: 20
+        to_status:
+          type: string
+          maxLength: 20
+        note:
+          type: string
+          maxLength: 255
+        changed_by:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - changed_by
+      - created_at
+      - to_status
+    OrderStatusHistoryRequest:
+      type: object
+      properties:
+        from_status:
+          type: string
+          maxLength: 20
+        to_status:
+          type: string
+          minLength: 1
+          maxLength: 20
+        note:
+          type: string
+          maxLength: 255
+      required:
+      - to_status
+    PaginatedAdminClaimList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminClaim'
+    PaginatedAdminCouponList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminCoupon'
+    PaginatedAdminCustomerList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminCustomer'
+    PaginatedAdminMessageList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminMessage'
+    PaginatedAdminOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminOrder'
+    PaginatedAdminProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminProduct'
+    PaginatedAdminReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminReview'
+    PaginatedOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+    PaginatedProductListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductList'
+    PaginatedProductNeighborList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductNeighbor'
+    PaginatedReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Review'
+    PatchedAddressRequest:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 40
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        wilaya:
+          type: integer
+        commune:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        is_default:
+          type: boolean
+    PatchedAdminCategoryRequest:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 100
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+          description: Shown as a large tile on the home page
+    PatchedAdminClaimRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ClaimStatusEnum'
+        admin_note:
+          type: string
+    PatchedAdminColorRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 40
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 40
+        hex:
+          type: string
+          minLength: 1
+          maxLength: 7
+    PatchedAdminCouponRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 30
+        description:
+          type: string
+          maxLength: 160
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        value:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Percent (1-100) or amount in DA
+        free_shipping:
+          type: boolean
+        min_subtotal:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        max_uses:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Empty = unlimited
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        ends_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_active:
+          type: boolean
+    PatchedAdminFAQRequest:
+      type: object
+      properties:
+        question_fr:
+          type: string
+          nullable: true
+          title: Question [fr]
+          maxLength: 240
+        question_ar:
+          type: string
+          nullable: true
+          title: Question [ar]
+          maxLength: 240
+        answer_fr:
+          type: string
+          nullable: true
+          title: Answer [fr]
+        answer_ar:
+          type: string
+          nullable: true
+          title: Answer [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+    PatchedAdminImageRequest:
+      type: object
+      properties:
+        product:
+          type: integer
+        image:
+          type: string
+          format: binary
+        alt_fr:
+          type: string
+          nullable: true
+          title: Alt [fr]
+          maxLength: 160
+        alt_ar:
+          type: string
+          nullable: true
+          title: Alt [ar]
+          maxLength: 160
+        color:
+          type: integer
+          nullable: true
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+    PatchedAdminMessageRequest:
+      type: object
+      properties:
+        is_read:
+          type: boolean
+    PatchedAdminOrderRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        wilaya:
+          type: integer
+        commune:
+          type: string
+          minLength: 1
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 255
+        delivery_type:
+          $ref: '#/components/schemas/DeliveryTypeEnum'
+        customer_note:
+          type: string
+        tracking_number:
+          type: string
+          maxLength: 60
+        admin_note:
+          type: string
+    PatchedAdminProductRequest:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 160
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 160
+        description_fr:
+          type: string
+          nullable: true
+          title: Description [fr]
+        description_ar:
+          type: string
+          nullable: true
+          title: Description [ar]
+        material_fr:
+          type: string
+          nullable: true
+          title: Material [fr]
+          maxLength: 120
+        material_ar:
+          type: string
+          nullable: true
+          title: Material [ar]
+          maxLength: 120
+        reference:
+          type: string
+          description: Model code, e.g. BT-149
+          maxLength: 40
+        category:
+          type: integer
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        compare_at_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Old price (DA) for sales
+        is_active:
+          type: boolean
+        is_featured:
+          type: boolean
+        is_new:
+          type: boolean
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminVariantRequest'
+    PatchedAdminReviewRequest:
+      type: object
+      properties:
+        city:
+          type: string
+          maxLength: 80
+        is_approved:
+          type: boolean
+    PatchedAdminSettingsRequest:
+      type: object
+      properties:
+        brand_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        tagline_fr:
+          type: string
+          nullable: true
+          title: Tagline [fr]
+          maxLength: 160
+        tagline_ar:
+          type: string
+          nullable: true
+          title: Tagline [ar]
+          maxLength: 160
+        announcement_fr:
+          type: string
+          nullable: true
+          title: Announcement [fr]
+          maxLength: 240
+        announcement_ar:
+          type: string
+          nullable: true
+          title: Announcement [ar]
+          maxLength: 240
+        opening_hours_fr:
+          type: string
+          nullable: true
+          title: Opening hours [fr]
+        opening_hours_ar:
+          type: string
+          nullable: true
+          title: Opening hours [ar]
+        about_text_fr:
+          type: string
+          nullable: true
+          title: About text [fr]
+        about_text_ar:
+          type: string
+          nullable: true
+          title: About text [ar]
+        privacy_text_fr:
+          type: string
+          nullable: true
+          title: Privacy text [fr]
+        privacy_text_ar:
+          type: string
+          nullable: true
+          title: Privacy text [ar]
+        exchange_policy_fr:
+          type: string
+          nullable: true
+          title: Exchange policy [fr]
+        exchange_policy_ar:
+          type: string
+          nullable: true
+          title: Exchange policy [ar]
+        phone_primary:
+          type: string
+          maxLength: 20
+        phone_secondary:
+          type: string
+          maxLength: 20
+        whatsapp_number:
+          type: string
+          description: International format, digits only, e.g. 213550000000
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        instagram_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        tiktok_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        facebook_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        free_shipping_threshold:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Subtotal (DA) above which home delivery is free. Empty = never.
+    PatchedAdminSizeRequest:
+      type: object
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 10
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+    PatchedAdminSlideRequest:
+      type: object
+      properties:
+        title_fr:
+          type: string
+          nullable: true
+          title: Title [fr]
+          maxLength: 120
+        title_ar:
+          type: string
+          nullable: true
+          title: Title [ar]
+          maxLength: 120
+        subtitle_fr:
+          type: string
+          nullable: true
+          title: Subtitle [fr]
+          maxLength: 240
+        subtitle_ar:
+          type: string
+          nullable: true
+          title: Subtitle [ar]
+          maxLength: 240
+        cta_label_fr:
+          type: string
+          nullable: true
+          title: Cta label [fr]
+          maxLength: 40
+        cta_label_ar:
+          type: string
+          nullable: true
+          title: Cta label [ar]
+          maxLength: 40
+        cta_link:
+          type: string
+          minLength: 1
+          maxLength: 200
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+    PatchedAdminStoreRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 120
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 120
+        address_fr:
+          type: string
+          nullable: true
+          title: Address [fr]
+          maxLength: 240
+        address_ar:
+          type: string
+          nullable: true
+          title: Address [ar]
+          maxLength: 240
+        hours_fr:
+          type: string
+          nullable: true
+          title: Hours [fr]
+          maxLength: 160
+        hours_ar:
+          type: string
+          nullable: true
+          title: Hours [ar]
+          maxLength: 160
+        phone:
+          type: string
+          maxLength: 20
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        image:
+          type: string
+          format: binary
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+    PatchedAdminTestimonialRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        text_fr:
+          type: string
+          nullable: true
+          title: Text [fr]
+        text_ar:
+          type: string
+          nullable: true
+          title: Text [ar]
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+    PatchedAdminWilayaRequest:
+      type: object
+      properties:
+        name_fr:
+          type: string
+          nullable: true
+          title: Name [fr]
+          maxLength: 80
+        name_ar:
+          type: string
+          nullable: true
+          title: Name [ar]
+          maxLength: 80
+        home_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Home delivery price (DA)
+        desk_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Stop-desk price (DA). Empty = stop-desk unavailable.
+        delivery_days:
+          type: string
+          minLength: 1
+          maxLength: 20
+        is_active:
+          type: boolean
+    PatchedUserRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+    ProductDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name:
+          type: string
+          maxLength: 160
+        reference:
+          type: string
+          description: Model code, e.g. BT-149
+          maxLength: 40
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryMini'
+          readOnly: true
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        compare_at_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Old price (DA) for sales
+        is_on_sale:
+          type: boolean
+          readOnly: true
+        discount_percent:
+          type: integer
+          readOnly: true
+        is_new:
+          type: boolean
+        is_featured:
+          type: boolean
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        hover_image:
+          type: string
+          nullable: true
+          readOnly: true
+        colors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Color'
+          readOnly: true
+        sizes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        in_stock:
+          type: boolean
+          readOnly: true
+        rating_avg:
+          type: number
+          format: double
+          readOnly: true
+          nullable: true
+        rating_count:
+          type: integer
+          readOnly: true
+          default: 0
+        description:
+          type: string
+        material:
+          type: string
+          maxLength: 120
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImage'
+          readOnly: true
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Variant'
+          readOnly: true
+        size_options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Size'
+          readOnly: true
+        color_options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Color'
+          readOnly: true
+      required:
+      - category
+      - color_options
+      - colors
+      - discount_percent
+      - hover_image
+      - id
+      - image
+      - images
+      - in_stock
+      - is_on_sale
+      - name
+      - price
+      - rating_avg
+      - rating_count
+      - size_options
+      - sizes
+      - variants
+    ProductImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          format: uri
+        alt:
+          type: string
+          maxLength: 160
+        color:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - image
+    ProductList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name:
+          type: string
+          maxLength: 160
+        reference:
+          type: string
+          description: Model code, e.g. BT-149
+          maxLength: 40
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryMini'
+          readOnly: true
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        compare_at_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Old price (DA) for sales
+        is_on_sale:
+          type: boolean
+          readOnly: true
+        discount_percent:
+          type: integer
+          readOnly: true
+        is_new:
+          type: boolean
+        is_featured:
+          type: boolean
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        hover_image:
+          type: string
+          nullable: true
+          readOnly: true
+        colors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Color'
+          readOnly: true
+        sizes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        in_stock:
+          type: boolean
+          readOnly: true
+        rating_avg:
+          type: number
+          format: double
+          readOnly: true
+          nullable: true
+        rating_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - category
+      - colors
+      - discount_percent
+      - hover_image
+      - id
+      - image
+      - in_stock
+      - is_on_sale
+      - name
+      - price
+      - rating_avg
+      - rating_count
+      - sizes
+    ProductNeighbor:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 200
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        name:
+          type: string
+          maxLength: 160
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Price in DA
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - image
+      - name
+      - price
+    QuoteLine:
+      type: object
+      properties:
+        variant:
+          type: integer
+        quantity:
+          type: integer
+        unit_price:
+          type: integer
+        total:
+          type: integer
+        stock:
+          type: integer
+      required:
+      - quantity
+      - stock
+      - total
+      - unit_price
+      - variant
+    QuoteRequestRequest:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItemRequest'
+        wilaya:
+          type: integer
+          nullable: true
+        delivery_type:
+          allOf:
+          - $ref: '#/components/schemas/DeliveryTypeEnum'
+          default: home
+        coupon_code:
+          type: string
+          maxLength: 30
+      required:
+      - items
+    QuoteResponse:
+      type: object
+      properties:
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuoteLine'
+        subtotal:
+          type: integer
+        shipping_cost:
+          type: integer
+        discount:
+          type: integer
+        total:
+          type: integer
+        coupon_code:
+          type: string
+          nullable: true
+        coupon_error:
+          type: string
+          nullable: true
+        free_shipping_applied:
+          type: boolean
+      required:
+      - coupon_code
+      - coupon_error
+      - discount
+      - free_shipping_applied
+      - lines
+      - shipping_cost
+      - subtotal
+      - total
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+      required:
+      - email
+      - password
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        author_name:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        title:
+          type: string
+          maxLength: 120
+        comment:
+          type: string
+        is_verified:
+          type: boolean
+          readOnly: true
+          description: Author bought this product
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - comment
+      - created_at
+      - id
+      - is_verified
+      - rating
+    ReviewRequest:
+      type: object
+      properties:
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        title:
+          type: string
+          maxLength: 120
+        comment:
+          type: string
+          minLength: 1
+      required:
+      - comment
+      - rating
+    ReviewSummary:
+      type: object
+      properties:
+        average:
+          type: number
+          format: double
+          nullable: true
+        count:
+          type: integer
+        distribution:
+          type: object
+          additionalProperties:
+            type: integer
+      required:
+      - average
+      - count
+      - distribution
+    SearchSuggestion:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductNeighbor'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryMini'
+      required:
+      - categories
+      - products
+    SiteContent:
+      type: object
+      properties:
+        settings:
+          $ref: '#/components/schemas/SiteSettings'
+        slides:
+          type: array
+          items:
+            $ref: '#/components/schemas/HeroSlide'
+        faqs:
+          type: array
+          items:
+            $ref: '#/components/schemas/FAQ'
+        stores:
+          type: array
+          items:
+            $ref: '#/components/schemas/StoreLocation'
+        testimonials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Testimonial'
+      required:
+      - faqs
+      - settings
+      - slides
+      - stores
+      - testimonials
+    SiteSettings:
+      type: object
+      properties:
+        brand_name:
+          type: string
+          maxLength: 80
+        tagline:
+          type: string
+          maxLength: 160
+        announcement:
+          type: string
+          maxLength: 240
+        phone_primary:
+          type: string
+          maxLength: 20
+        phone_secondary:
+          type: string
+          maxLength: 20
+        whatsapp_number:
+          type: string
+          description: International format, digits only, e.g. 213550000000
+          maxLength: 20
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        instagram_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        tiktok_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        facebook_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        opening_hours:
+          type: string
+        free_shipping_threshold:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Subtotal (DA) above which home delivery is free. Empty = never.
+        about_text:
+          type: string
+        privacy_text:
+          type: string
+        exchange_policy:
+          type: string
+    Size:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          maxLength: 10
+      required:
+      - id
+      - label
+    StatusChangeRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        note:
+          type: string
+          maxLength: 255
+      required:
+      - status
+    StoreLocation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        address:
+          type: string
+          maxLength: 240
+        phone:
+          type: string
+          maxLength: 20
+        hours:
+          type: string
+          maxLength: 160
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        image:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - address
+      - id
+      - name
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        city:
+          type: string
+          maxLength: 80
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        text:
+          type: string
+      required:
+      - id
+      - name
+      - text
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Statut équipe
+          description: Précise si l’utilisateur peut se connecter à ce site d'administration.
+      required:
+      - email
+      - id
+      - is_staff
+    UserRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+    Variant:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 60
+        color:
+          type: integer
+          nullable: true
+        size:
+          type: integer
+          nullable: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        price:
+          type: integer
+          readOnly: true
+      required:
+      - id
+      - price
+      - sku
+    Wilaya:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        name:
+          type: string
+          maxLength: 80
+        home_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Home delivery price (DA)
+        desk_price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Stop-desk price (DA). Empty = stop-desk unavailable.
+        delivery_days:
+          type: string
+          maxLength: 20
+      required:
+      - code
+      - id
+      - name
+    WishlistAddRequest:
+      type: object
+      properties:
+        product:
+          type: integer
+      required:
+      - product
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
