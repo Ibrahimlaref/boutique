@@ -22,7 +22,7 @@ export const NAV = [
 
 export function AnnouncementBar() {
   const { data } = useSite()
-  const text = data?.settings.announcement
+  const text = data?.settings?.announcement
   if (!text) return null
   const parts = text.split('·').map((s) => s.trim())
   return (
