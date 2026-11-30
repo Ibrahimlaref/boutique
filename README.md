@@ -107,6 +107,8 @@ After changing serializers, regenerate the API types:
 
 ## Production notes
 
+**Free hosting (Render + Neon + Cloudflare R2 + Vercel): step-by-step in [DEPLOY.md](DEPLOY.md).**
+
 - Set `DJANGO_SETTINGS_MODULE=config.settings.prod`, `DJANGO_SECRET_KEY`, `DATABASE_URL` (PostgreSQL) and `DJANGO_ALLOWED_HOSTS`
 - `npm run build`, then serve `frontend/dist` with any static host or Nginx; proxy `/api`, `/admin` and `/media` to Gunicorn (`gunicorn config.wsgi`)
 - Wilaya numbering 59–69 follows the 2025 reform. Prices are demo defaults: edit them in **Dashboard → Livraison**

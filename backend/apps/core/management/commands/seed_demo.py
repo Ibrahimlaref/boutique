@@ -69,6 +69,11 @@ class Command(BaseCommand):
         parser.add_argument("--admin-email", default=os.getenv("DEMO_ADMIN_EMAIL", "admin@boutique.test"))
         parser.add_argument("--admin-password", default=os.getenv("DEMO_ADMIN_PASSWORD", "Admin-Boutique-2026"))
         parser.add_argument("--products-per-category", type=int, default=3)
+        parser.add_argument(
+            "--essentials",
+            action="store_true",
+            help="Only site settings, wilayas, colours and sizes (for a real store without demo products)",
+        )
 
     @transaction.atomic
     def handle(self, *args, **opts):
@@ -89,6 +94,9 @@ class Command(BaseCommand):
         self._wilayas()
         colors = self._colors()
         sizes = self._sizes()
+        if opts["essentials"]:
+            self.stdout.write(self.style.SUCCESS("Essentials ready."))
+            return
         if not Product.objects.exists():
             self._catalog(rnd, colors, sizes, opts["products_per_category"])
         self._content()
@@ -99,6 +107,8 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
     def _settings(self):
         s = SiteSettings.load()
+        if s.tagline_fr:  # already configured: never overwrite edits made in the dashboard
+            return
         s.brand_name = s.brand_name or "Maison Pas"
         s.tagline_fr = "Chaussures & sacs, sélectionnés avec soin"
         s.tagline_ar = "أحذية وحقائب مختارة بعناية"

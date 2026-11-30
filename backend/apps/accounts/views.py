@@ -38,7 +38,7 @@ def _set_refresh_cookie(response: Response, token: str) -> None:
         max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
         httponly=True,
         secure=settings.REFRESH_COOKIE_SECURE,
-        samesite="Lax",
+        samesite=settings.REFRESH_COOKIE_SAMESITE,
         path=COOKIE_PATH,
     )
 

@@ -1,7 +1,10 @@
+import os
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 
@@ -43,6 +46,7 @@ dash_router.register("customers", dash.CustomerAdminViewSet, basename="dash-cust
 
 api = [
     path("", include(router.urls)),
+    path("health/", core.HealthView.as_view(), name="health"),
     path("content/site/", core.SiteContentView.as_view(), name="site-content"),
     path("content/contact/", core.ContactMessageCreateView.as_view(), name="contact"),
     path("search/suggest/", catalog.SearchSuggestView.as_view(), name="search-suggest"),
@@ -75,3 +79,6 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif os.getenv("SERVE_MEDIA") == "true" and not os.getenv("R2_BUCKET"):
+    # fallback for quick demos without object storage (files vanish when the host's disk is reset)
+    urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})]

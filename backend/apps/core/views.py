@@ -1,3 +1,4 @@
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, serializers
 from rest_framework.response import Response
@@ -13,6 +14,23 @@ from .serializers import (
     StoreLocationSerializer,
     TestimonialSerializer,
 )
+
+
+class HealthView(APIView):
+    """Liveness + database check for the hosting platform."""
+
+    authentication_classes: list = []
+
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request):
+        from django.db import connection
+
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+        except Exception:  # noqa: BLE001
+            return Response({"status": "error", "database": "unreachable"}, status=503)
+        return Response({"status": "ok"})
 
 
 class SiteContentSerializer(serializers.Serializer):

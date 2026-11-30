@@ -1,0 +1,45 @@
+# Render Blueprint — Django API on the free plan.
+# Database: Neon (free, no expiry) via DATABASE_URL. Media: Cloudflare R2 via R2_* variables.
+# Values with `sync: false` are asked for when you create the Blueprint in the Render dashboard.
+services:
+  - type: web
+    name: boutique-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60 --access-logfile -
+    healthCheckPath: /api/health/
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL # Neon connection string, with ?sslmode=require
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS # your frontend URL, e.g. https://boutique.vercel.app
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS # same frontend URL (needed for /admin/ through the proxy)
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: SEED_DEMO # "true" to load the demo catalog, "false" for a real store
+        value: "true"
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ENDPOINT_URL # https://<account_id>.r2.cloudflarestorage.com
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_PUBLIC_DOMAIN # pub-xxxx.r2.dev or your custom media domain (no https://)
+        sync: false
+      - key: WEB_CONCURRENCY
+        value: "2"
